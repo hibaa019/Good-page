@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Fork — Premium Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --dark: #1A1209;
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --rust: #8B3A2A;
+    --text-muted: #6B5E4A;
+    --card-bg: #FFFCF5;
+    --shadow: 0 8px 40px rgba(26,18,9,0.13);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HERO HEADER ── */
+  header {
+    background: var(--dark);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem; font-weight: 900; letter-spacing: .03em;
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+  .logo span { color: #fff; font-style: italic; }
+  .cart-btn {
+    background: var(--gold);
+    color: #fff;
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; font-weight: 500;
+    display: flex; align-items: center; gap: 9px;
+    transition: background .2s, transform .15s;
+    position: relative;
+  }
+  .cart-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .cart-count {
+    background: var(--rust); color: #fff;
+    border-radius: 50%; width: 20px; height: 20px;
+    font-size: .72rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 72px 5vw 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(200,146,42,.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 50px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.08;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,.6);
+    font-size: 1.05rem; max-width: 480px; margin: 0 auto 32px;
+  }
+
+  /* ── CATEGORY TABS ── */
+  .tabs-wrapper {
+    background: var(--dark);
+    padding: 0 5vw 20px;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .tab {
+    background: transparent;
+    border: 1.5px solid rgba(200,146,42,.35);
+    color: rgba(255,255,255,.65);
+    border-radius: 50px; padding: 9px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; font-weight: 500; cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab:hover, .tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main { padding: 48px 5vw 80px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1; height: 1.5px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    border-radius: 2px;
+  }
+  .section-sub { color: var(--text-muted); font-size: .9rem; margin-bottom: 28px; }
+
+  .category-section { margin-bottom: 60px; }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(200,146,42,.12);
+    animation: fadeUp .5s ease both;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(26,18,9,.18);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-img {
+    width: 100%; height: 210px; object-fit: cover;
+    background: #e8dcc8;
+    display: block;
+    transition: transform .4s;
+  }
+  .card:hover .card-img { transform: scale(1.04); }
+  .card-img-wrap { overflow: hidden; position: relative; }
+  .badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--rust); color: #fff;
+< truncated lines 176-388 >
+  { id: 1, cat: 'burger', name: 'Wagyu Smash Burger', desc: 'Double Wagyu patty, aged cheddar, caramelised onions, truffle mayo, brioche bun.', price: 1890, badge: 'Best Seller', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80' },
+  { id: 2, cat: 'burger', name: 'Spicy Crispy Chicken', desc: 'Buttermilk fried chicken, sriracha slaw, pickles, ghost pepper sauce.', price: 1650, badge: 'Spicy 🌶️', img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500&q=80' },
+  { id: 3, cat: 'burger', name: 'Black Bean Royale', desc: 'House-made black bean patty, avocado, roasted tomato, chipotle aioli.', price: 1490, badge: 'Veggie', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&q=80' },
+  { id: 4, cat: 'burger', name: 'BBQ Bacon Stack', desc: 'Triple beef patty, smoked bacon, BBQ sauce, jalapeños, beer-battered onion rings.', price: 2190, badge: null, img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&q=80' },
+
+  // PIZZA
+  { id: 5, cat: 'pizza', name: 'Truffle Margherita', desc: 'San Marzano tomato, buffalo mozzarella, fresh basil, truffle oil drizzle.', price: 2350, badge: 'Signature', img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80' },
+  { id: 6, cat: 'pizza', name: 'Pepperoni Inferno', desc: 'Double pepperoni, spicy nduja, roasted red peppers, fiery arrabiata base.', price: 2590, badge: 'Spicy 🌶️', img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80' },
+  { id: 7, cat: 'pizza', name: 'Four Cheese Deluxe', desc: 'Mozzarella, gorgonzola, parmesan, ricotta, honey walnut crust.', price: 2450, badge: null, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80' },
+  { id: 8, cat: 'pizza', name: 'Chicken Tikka Peri', desc: 'Tandoori chicken, peri-peri sauce, red onion, coriander, mint yogurt drizzle.', price: 2290, badge: 'Chef\'s Pick', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80' },
+
+  // SANDWICHES
+  { id: 9, cat: 'sandwich', name: 'Italian Club', desc: 'Prosciutto, salami, provolone, sun-dried tomato, arugula, ciabatta.', price: 1350, badge: null, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80' },
+  { id: 10, cat: 'sandwich', name: 'Grilled Chicken Pesto', desc: 'Herb-marinated chicken, housemade pesto, roasted bell pepper, sourdough.', price: 1250, badge: 'Healthy', img: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80' },
+  { id: 11, cat: 'sandwich', name: 'Smoked Salmon Bagel', desc: 'Cold-smoked salmon, cream cheese, capers, dill, pickled red onion.', price: 1550, badge: null, img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80' },
+  { id: 12, cat: 'sandwich', name: 'Philly Cheese Steak', desc: 'Shaved ribeye, sautéed peppers & onions, provolone melt, hoagie roll.', price: 1890, badge: 'Hot Pick', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80' },
+
+  // PASTA
+  { id: 13, cat: 'pasta', name: 'Lobster Linguine', desc: 'Fresh lobster, cherry tomato, white wine, garlic, chilli, fresh herbs.', price: 3490, badge: 'Premium', img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80' },
+  { id: 14, cat: 'pasta', name: 'Truffle Carbonara', desc: 'Guanciale, egg yolk, pecorino, black truffle shavings, fresh pasta.', price: 2890, badge: 'Signature', img: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=500&q=80' },
+  { id: 15, cat: 'pasta', name: 'Pesto Primavera', desc: 'Seasonal vegetables, house basil pesto, cherry tomato, pine nuts, penne.', price: 1890, badge: 'Veggie', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80' },
+  { id: 16, cat: 'pasta', name: 'Beef Ragu Pappardelle', desc: 'Slow-braised beef shin, San Marzano tomato, red wine, parmesan.', price: 2650, badge: null, img: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=500&q=80' },
+
+  // DRINKS
+  { id: 17, cat: 'drinks', name: 'Virgin Mojito', desc: 'Fresh mint, lime juice, cane sugar, sparkling water, crushed ice.', price: 690, badge: null, img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80' },
+  { id: 18, cat: 'drinks', name: 'Mango Lassi', desc: 'Alphonso mango pulp, strained yogurt, cardamom, rose water, honey.', price: 750, badge: 'Popular', img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&q=80' },
+  { id: 19, cat: 'drinks', name: 'Watermelon Lemonade', desc: 'Cold-pressed watermelon, hand-squeezed lemon, fresh mint, pink himalayan salt.', price: 650, badge: null, img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80' },
+  { id: 20, cat: 'drinks', name: 'Sparkling Berry Fizz', desc: 'Mixed berries, elderflower cordial, fresh lime, premium sparkling water.', price: 790, badge: 'New', img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=500&q=80' },
+
+  // COFFEE
+  { id: 21, cat: 'coffee', name: 'Single Origin Espresso', desc: 'Ethiopian Yirgacheffe beans, 19g dose, intense florals, citrus finish.', price: 590, badge: null, img: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&q=80' },
+  { id: 22, cat: 'coffee', name: 'Signature Flat White', desc: 'Double ristretto, micro-foam whole milk, gentle latte art.', price: 690, badge: 'Best Seller', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80' },
+  { id: 23, cat: 'coffee', name: 'Iced Caramel Macchiato', desc: 'Vanilla syrup, cold whole milk, chilled espresso, salted caramel drizzle.', price: 790, badge: 'Popular', img: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=500&q=80' },
+  { id: 24, cat: 'coffee', name: 'Saffron Rose Latte', desc: 'Saffron-infused milk, rose water, cardamom, single-origin espresso.', price: 890, badge: 'Special', img: 'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=500&q=80' },
+];
+
+const categories = [
+  { key: 'burger', label: '🍔 Burgers', sub: 'Premium patties crafted with love' },
+  { key: 'pizza', label: '🍕 Pizza', sub: 'Wood-fired, stone-baked perfection' },
+  { key: 'sandwich', label: '🥪 Sandwiches', sub: 'Stacked high, never compromised' },
+  { key: 'pasta', label: '🍝 Pasta', sub: 'Handmade fresh every morning' },
+  { key: 'drinks', label: '🥤 Drinks', sub: 'Cold, refreshing, revitalising' },
+  { key: 'coffee', label: '☕ Coffee', sub: 'Specialty beans, expert baristas' },
+];
+
+let cart = [];
+let activeFilter = 'all';
+
+// ── RENDER ──
+function renderMenu(filter = 'all') {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  const sectionsToShow = filter === 'all' ? categories : categories.filter(c => c.key === filter);
+
+  sectionsToShow.forEach((cat, si) => {
+    const items = menu.filter(i => i.cat === cat.key);
+    if (!items.length) return;
+
+    const sec = document.createElement('div');
+    sec.className = 'category-section';
+    sec.innerHTML = `
+      <div class="section-title">${cat.label}</div>
+      <div class="section-sub">${cat.sub}</div>
+      <div class="grid" id="grid-${cat.key}"></div>
+    `;
+    main.appendChild(sec);
+
+    const grid = sec.querySelector(`#grid-${cat.key}`);
+    items.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = `${idx * 0.08}s`;
+      const inCart = cart.find(c => c.id === item.id);
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <img class="card-img" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80'">
+          ${item.badge ? `<div class="badge">${item.badge}</div>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-name">${item.name}</div>
+          <div class="card-desc">${item.desc}</div>
+          <div class="card-footer">
+            <div class="price">Rs ${item.price.toLocaleString()} <small>/ serving</small></div>
+            <button class="add-btn ${inCart ? 'added' : ''}" id="btn-${item.id}" onclick="addToCart(${item.id})">
+              ${inCart ? '✓ Added' : '+ Add'}
+            </button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+// ── CART ──
+function addToCart(id) {
+  const item = menu.find(i => i.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...item, qty: 1 });
+  }
+  updateCartUI();
+  // Flash button
+  const btn = document.getElementById(`btn-${id}`);
+  if (btn) { btn.textContent = '✓ Added'; btn.classList.add('added'); }
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderMenu(activeFilter);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeFromCart(id); return; }
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+
+  if (!cart.length) {
+    container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Add something delicious!</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+  document.getElementById('cartTotal').textContent = `Rs ${total.toLocaleString()}`;
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80'">
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">Rs ${(item.price * item.qty).toLocaleString()}</div>
+        <div class="ci-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart(${item.id})" title="Remove">🗑</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function filterCategory(cat, el) {
+  activeFilter = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderMenu(cat);
+}
+
+// ── INIT ──
+renderMenu('all');
+</script>
+</body>
+</html>
